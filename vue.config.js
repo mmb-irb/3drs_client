@@ -23,6 +23,6 @@ module.exports = {
         }
     },
     publicPath: process.env.NODE_ENV === 'staging'
-        ? '/webdev/slim/3dRS/'
+        ? '/3dRS_dev/'
         : '/3dRS/'
 }
