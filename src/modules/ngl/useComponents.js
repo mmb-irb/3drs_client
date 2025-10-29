@@ -76,7 +76,7 @@ export default function useComponents() {
                     console.log('loading', traj.path, 'size', traj.size)
                     //const t = component.addTrajectory( process.env.VUE_APP_MDSRV_DIR + '/trajectories/' + traj.path, {centerPdb: true, removePbc: true, superpose: true, initialFrame: 0} )
                     //const t = component.addTrajectory( process.env.VUE_APP_MDSRV_DIR + '/trajectories/' + traj.path, {centerPdb: false, removePbc: false, superpose: false, initialFrame: 0} )
-                    const t = component.addTrajectory( process.env.VUE_APP_MDSRV_DIR + traj.path, {centerPdb: false, removePbc: false, superpose: false, initialFrame: 0} )
+                    const t = component.addTrajectory( process.env.VUE_APP_MDSRV_DIR + '/' + traj.path, {centerPdb: false, removePbc: false, superpose: false, initialFrame: 0} )
                     //console.log(t)
                     // initialising players
                     setInitPlayer(id, traj)
@@ -220,7 +220,7 @@ export default function useComponents() {
         
         console.log('loading', traj.path, 'size', traj.size)
         //const t = component.value.addTrajectory( process.env.VUE_APP_MDSRV_DIR + '/trajectories/' + traj.path, {centerPdb: true, removePbc: true, superpose: true, initialFrame: 0} )
-        const t = component.value.addTrajectory( process.env.VUE_APP_MDSRV_DIR + traj.path, {centerPdb: true, removePbc: true, superpose: true, initialFrame: 0} )
+        const t = component.value.addTrajectory( process.env.VUE_APP_MDSRV_DIR + '/' + traj.path, {centerPdb: true, removePbc: true, superpose: true, initialFrame: 0} )
         //console.log(t)
         const cs = currStr.value
         // initialising players
