@@ -13,7 +13,7 @@
     </div>
     <div
       id="capt-description"
-      v-html="settings.caption"
+      v-html="captionHtml"
       v-if="showCaption"
     ></div>
     </div>
@@ -23,11 +23,15 @@
 <script>
 import { computed, ref } from "vue"
 import useProjectSettings from "@/modules/structure/useProjectSettings"
+import useSanitize from "@/modules/common/useSanitize"
 export default {
     setup() {
         const { getProjectSettings } = useProjectSettings()
+        const { sanitizeCaption } = useSanitize()
 
         const settings = computed(() => getProjectSettings())
+        // the caption is written by the project's author: only formatting, links and colours are shown
+        const captionHtml = computed(() => sanitizeCaption(settings.value.caption))
         const hideCaption = computed(() => settings.value.title === null || settings.value.title === "")
         const hideButton = computed(() => settings.value.caption === null || settings.value.caption === "")
 
@@ -38,7 +42,7 @@ export default {
             showCaption.value = !showCaption.value
         }
 
-        return { settings, hideCaption, hideButton, showCaption, ttp, handleClick }
+        return { settings, captionHtml, hideCaption, hideButton, showCaption, ttp, handleClick }
     }
 }
 </script>

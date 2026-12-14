@@ -1,12 +1,13 @@
 <template>
   <div id="legend" :class="{ 'open-settings': sidebarEnabled }" v-if="legendEnabled">
-      <span>{{ legendContent.name }}</span>  | Model <span>{{ legendContent.model + 1 }}</span> | Chain <span>{{ legendContent.chainname }}</span> | <span v-html="legendContent.resname"></span> <span>{{ legendContent.resno }}</span>  {{ legendContent.atomname }}
+      <span>{{ legendContent.name }}</span>  | Model <span>{{ legendContent.model + 1 }}</span> | Chain <span>{{ legendContent.chainname }}</span> | <span v-html="resnameHtml"></span> <span>{{ legendContent.resno }}</span>  {{ legendContent.atomname }}
   </div>
 </template>
 
 <script>
 import useFlags from '@/modules/common/useFlags'
 import useLegend from '@/modules/viewport/useLegend'
+import useSanitize from '@/modules/common/useSanitize'
 //import structureSettings from '@/modules/structure/structureSettings'
 //import useRepresentations from '@/modules/representations/useRepresentations'
 import { computed } from 'vue'
@@ -14,6 +15,7 @@ export default {
     setup() {
         const { flags } = useFlags()
         const { legend } = useLegend()
+        const { sanitizeLegend } = useSanitize()
         //const { getCurrentModel } = structureSettings()
         //const { currentRepresentation } = useRepresentations()
 
@@ -21,9 +23,11 @@ export default {
         const sidebarEnabled = computed(() => flags.sidebarEnabled)
         const legendEnabled = computed(() => flags.legendEnabled)
         const legendContent = computed(() => legend.value )
+        // residue names come from the uploaded structure: only the app's own <span class="..."> styling is kept
+        const resnameHtml = computed(() => sanitizeLegend(legend.value.resname))
         //const currModel = computed(() => getCurrentModel(currReprVal.value) + 1)
         
-        return { sidebarEnabled, legendEnabled, legendContent, /*currModel*/ }
+        return { sidebarEnabled, legendEnabled, legendContent, resnameHtml, /*currModel*/ }
     }
 }
 </script>
